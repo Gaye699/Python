@@ -1,0 +1,3 @@
+#Quiz
+
+print('Hello World')
