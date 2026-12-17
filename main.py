@@ -1,7 +1,13 @@
 # Quiz Python
 import random
 from questions import questions
+from pathlib import Path
 
+fichier_score = Path("score.txt")
+
+def sauvegarder_score(nom, niveau, score):
+    ligne = f"{nom}; {niveau}; {score}\n"
+    fichier_score.write_text(ligne)
 
 def est_correcte(reponse_utilisateur, bonne_reponse):
     return reponse_utilisateur.strip().lower() == bonne_reponse.lower()
@@ -29,7 +35,6 @@ def afficher_infos(**kwargs):
 
 
 def choisir_niveau():
-    """Demande la difficulté jusqu'à avoir un choix valide."""
     print("Choisis ta difficulté :")
     print("1 - débutant")
     print("2 - intermédiaire")
@@ -68,6 +73,8 @@ def jouer():
         f"Score : {score}/{len(questions_du_niveau)}",
     )
     #afficher_infos(Joueur=nom, Score=score, Total=len(questions_du_niveau))
+
+    sauvegarder_score(nom, niveau, score)
 
 try:
     jouer()
