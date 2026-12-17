@@ -5,7 +5,7 @@ print('Hello World')
 nom = input("Quel est votre nom ? ")
 print(f"Bienvenu sur mon quiz {nom}. C'est parti !")
 
-score = 0
+
 questions = [
     {"text": "quel mot-clé sert à afficher du texte en Python : ", "reponse": "print"},
     {"text": "quel symbole est utilisé pour les commentaires en python :", "reponse": "#"},
@@ -24,14 +24,22 @@ def est_correcte(reponse_utilisateur, bonne_reponse):
     return reponse_utilisateur.strip().lower() == bonne_reponse.lower()
 
 def poser_question(question):
-    reponse = input(question["text"] + "")
-
-for question in questions:
     reponse = input(question["text"] + " ")
     if est_correcte(reponse, question["reponse"]):
         print("Bonne réponse !")
-        score += 1
-    else:
-        print("Raté, la réponse était", question["reponse"])
+        return True
+    print("Raté, la réponse était", question["reponse"])
+    return False
 
-print(f"{nom}, ton score final est {score} sur {len(questions)}")
+score = 0
+for question in questions:
+    if poser_question(question):
+        score += 1
+
+def afficher_resume(*lignes):
+    print("-" * 20)
+    for ligne in lignes:
+        print(ligne)
+    print("-" * 20)
+
+afficher_resume(f"Joueur : {nom}", f"Score : {score}/{len(questions)}")
