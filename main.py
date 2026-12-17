@@ -48,23 +48,30 @@ def choisir_niveau():
             print("Choix invalide, recommence.")
     return niveau
 
+def jouer():
+    print("Bienvenue dans mon quiz !")
+    nom = input("Quel est ton prénom ? ")
+    print(f"Salut {nom}, c'est parti !")
 
-print("Bienvenue dans mon quiz !")
-nom = input("Quel est ton prénom ? ")
-print(f"Salut {nom}, c'est parti !")
+    niveau = choisir_niveau()
+    questions_du_niveau = questions[niveau]
+    random.shuffle(questions_du_niveau)
 
-niveau = choisir_niveau()
-questions_du_niveau = questions[niveau]
-random.shuffle(questions_du_niveau)
+    score = 0
+    for question in questions_du_niveau:
+        if poser_question(question):
+            score += 1
 
-score = 0
-for question in questions_du_niveau:
-    if poser_question(question):
-        score += 1
+    afficher_resume(
+        f"Joueur : {nom}",
+        f"Niveau : {niveau}",
+        f"Score : {score}/{len(questions_du_niveau)}",
+    )
+    #afficher_infos(Joueur=nom, Score=score, Total=len(questions_du_niveau))
 
-afficher_resume(
-    f"Joueur : {nom}",
-    f"Niveau : {niveau}",
-    f"Score : {score}/{len(questions_du_niveau)}",
-)
-#afficher_infos(Joueur=nom, Score=score, Total=len(questions_du_niveau))
+try:
+    jouer()
+except KeyboardInterrupt:
+    print("\nQuiz interrompu.")
+finally:
+    print("Merci d'avoir joué !")
