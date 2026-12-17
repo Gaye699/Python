@@ -43,3 +43,9 @@ def afficher_resume(*lignes):
     print("-" * 20)
 
 afficher_resume(f"Joueur : {nom}", f"Score : {score}/{len(questions)}")
+
+def afficher_infos(*kwargs):
+    for cle, valeur in kwargs.items():
+        print(f"{cle} : {valeur}")
+
+afficher_infos(joueur=nom, score=score, total=len(questions))
