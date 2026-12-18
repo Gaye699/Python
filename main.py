@@ -2,12 +2,26 @@
 import random
 from questions import questions
 from pathlib import Path
+from modele import Question
 
 fichier_score = Path("score.txt")
 
+#def creer_questions(donnees):
+ #   resultat = []
+  #  for d in donnees:
+   #     resultat.append(Question(d["text"], d["reponse"]))
+    #return resultat
+
+def lire_scores():
+    try:
+        return fichier_score.read_text()
+    except FileNotFoundError:
+        return ""
+
 def sauvegarder_score(nom, niveau, score):
     ligne = f"{nom}; {niveau}; {score}\n"
-    fichier_score.write_text(ligne)
+    contenu = lire_scores()
+    fichier_score.write_text(contenu + ligne)
 
 def est_correcte(reponse_utilisateur, bonne_reponse):
     return reponse_utilisateur.strip().lower() == bonne_reponse.lower()
